@@ -39,7 +39,9 @@
 
 		if(isset($_POST['login']))
 		{
-			$res=mysqli_query($db,"SELECT * FROM `admin` WHERE username='$_POST[username]' && password='$_POST[password]';");
+			$username=mysqli_real_escape_string($db,$_POST['username']);
+			$password=mysqli_real_escape_string($db,$_POST['password']);
+			$res=mysqli_query($db,"SELECT * FROM `admin` WHERE username='$username' && password='$password';");
 			$count=mysqli_num_rows($res);
             $row=mysqli_fetch_assoc($res);
 			if($count==0)
